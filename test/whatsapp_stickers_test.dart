@@ -58,6 +58,17 @@ void main() {
     expect(sent!['animatedStickerPack'], false);
   });
 
+  test('payload carries the store links', () async {
+    const play = 'https://play.google.com/store/apps/details?id=com.example';
+    const apple = 'https://apps.apple.com/app/id123';
+    final pack = _pack()
+      ..androidPlayStoreLink = play
+      ..iosAppStoreLink = apple;
+    await pack.sendToWhatsApp();
+    expect(sent!['androidPlayStoreLink'], play);
+    expect(sent!['iosAppStoreLink'], apple);
+  });
+
   group('maps animation error codes to typed exceptions', () {
     Future<void> expectCode<T extends Exception>(String code) async {
       mockChannel(

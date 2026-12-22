@@ -43,7 +43,8 @@ class StickerPackValidator {
     private static final int TRAY_IMAGE_DIMENSION_MIN = 24;
     private static final int TRAY_IMAGE_DIMENSION_MAX = 512;
     private static final String PLAY_STORE_DOMAIN = "play.google.com";
-    private static final String APPLE_STORE_DOMAIN = "itunes.apple.com";
+    private static final String APPLE_STORE_DOMAIN = "apps.apple.com";
+    private static final String LEGACY_APPLE_STORE_DOMAIN = "itunes.apple.com";
 
     /**
      * Checks whether a sticker pack contains valid data
@@ -95,7 +96,8 @@ class StickerPackValidator {
                             + stickerPack.iosAppStoreLink);
         }
         if (!TextUtils.isEmpty(stickerPack.iosAppStoreLink)
-                && !isURLInCorrectDomain(stickerPack.iosAppStoreLink, APPLE_STORE_DOMAIN)) {
+                && !isURLInCorrectDomain(stickerPack.iosAppStoreLink, APPLE_STORE_DOMAIN)
+                && !isURLInCorrectDomain(stickerPack.iosAppStoreLink, LEGACY_APPLE_STORE_DOMAIN)) {
             throw new InvalidPackException(InvalidPackException.INVALID_URL,
                     "iOS app store link should use app store domain: " + APPLE_STORE_DOMAIN);
         }

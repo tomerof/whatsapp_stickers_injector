@@ -71,6 +71,18 @@ class WhatsappStickers {
   /// An optional link to the pack's license agreement.
   String? licenseAgreementWebsite;
 
+  /// An optional `https://play.google.com/...` link to the app.
+  ///
+  /// WhatsApp offers it to users who receive a sticker from the pack. On
+  /// Android the store links are shared by all packs of the app, so those of
+  /// the most recently sent pack apply.
+  String? androidPlayStoreLink;
+
+  /// An optional `https://apps.apple.com/...` link to the app.
+  ///
+  /// See [androidPlayStoreLink].
+  String? iosAppStoreLink;
+
   /// Whether this is an animated sticker pack.
   ///
   /// WhatsApp needs to be told, and a pack is either entirely animated or
@@ -96,6 +108,8 @@ class WhatsappStickers {
     this.publisherWebsite,
     this.privacyPolicyWebsite,
     this.licenseAgreementWebsite,
+    this.androidPlayStoreLink,
+    this.iosAppStoreLink,
     this.animatedStickerPack,
   });
 
@@ -132,6 +146,8 @@ class WhatsappStickers {
       payload['publisherWebsite'] = publisherWebsite;
       payload['privacyPolicyWebsite'] = privacyPolicyWebsite;
       payload['licenseAgreementWebsite'] = licenseAgreementWebsite;
+      payload['androidPlayStoreLink'] = androidPlayStoreLink;
+      payload['iosAppStoreLink'] = iosAppStoreLink;
       payload['stickers'] = _stickers;
       payload['animatedStickerPack'] = animatedStickerPack;
       await _channel.invokeMethod('sendToWhatsApp', payload);

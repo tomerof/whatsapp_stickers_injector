@@ -72,8 +72,8 @@ public class ConfigFileManager {
         StickerPack newStickerPack = new StickerPack(identifier, name, publisher, trayImageFileName, "",
                 publisherWebsite, privacyPolicyWebsite, licenseAgreementWebsite, "1", false, animated);
         newStickerPack.setStickers(newStickers);
-        newStickerPack.setAndroidPlayStoreLink("");
-        newStickerPack.setIosAppStoreLink("");
+        newStickerPack.setAndroidPlayStoreLink(call.argument("androidPlayStoreLink"));
+        newStickerPack.setIosAppStoreLink(call.argument("iosAppStoreLink"));
         return newStickerPack;
     }
 
@@ -106,8 +106,10 @@ public class ConfigFileManager {
             mObj.put("android_play_store_link", "");
             mObj.put("ios_app_store_link", "");
         } else {
-            mObj.put("android_play_store_link", stickerPacks.get(0).androidPlayStoreLink);
-            mObj.put("ios_app_store_link", stickerPacks.get(0).iosAppStoreLink);
+            // The links are shared by all packs; the last pack is the most recently added one.
+            StickerPack latest = stickerPacks.get(stickerPacks.size() - 1);
+            mObj.put("android_play_store_link", latest.androidPlayStoreLink);
+            mObj.put("ios_app_store_link", latest.iosAppStoreLink);
         }
         JSONArray _packs = new JSONArray();
         for (StickerPack s : stickerPacks) {
