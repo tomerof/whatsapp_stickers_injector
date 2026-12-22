@@ -141,6 +141,9 @@ public class WhatsappStickersPlugin: NSObject, FlutterPlugin {
             return
         }
 
+        Interoperability.AndroidStoreLink = arguments["androidPlayStoreLink"] as? String
+        Interoperability.iOSAppStoreLink = arguments["iosAppStoreLink"] as? String
+
         stickerPack!.sendToWhatsApp {
             completed in
             result(true)
